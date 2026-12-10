@@ -362,7 +362,7 @@ modules:
       - type: git
         url: https://bitbucket.org/leo_sutic/bigsh0t.git
         commit: ec8c0c6eb2192c33d15918202c7b0575ed2c67a3
-        # tag: '2.7'
+        tag: '2.7'
 
   - name: opencv
     buildsystem: cmake-ninja
@@ -407,7 +407,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/mltframework/mlt.git
-        commit: 7a3319fc6dbfa2fbf8fe90b5b94344a210ce4f8c
+        commit: 2a51ed9cca0b7edca5f1c34749bad67b76b0051a
 
   - name: shotcut
     buildsystem: cmake-ninja
@@ -416,15 +416,15 @@ modules:
       - -DBUILD_MINIMAL_MEDIA_BACKEND=ON
       - -DEXTERNAL_LAUNCHERS=OFF
       - -DCMAKE_BUILD_TYPE=Release
-      - -DSHOTCUT_VERSION=26.10.30
+      - -DSHOTCUT_VERSION=26.11.15
     post-install:
       - install -d /app/extensions/Plugins
       - install -vD MinimalMediaBackend/libminimalmediaplugin.so /app/lib/qt6/multimedia/libminimalmediaplugin.so
     sources:
       - type: git
         url: https://github.com/mltframework/shotcut.git
-        commit: 2ef710ef65b6b1a38cd1899a99cf542deefcf83f
-        tag: v26.10.30
+        commit: a95318e778bb1552118c0e7087012b24cae7bddc
+        tag: v26.11.15
 
   - name: gopro2gpx
     buildsystem: cmake-ninja
