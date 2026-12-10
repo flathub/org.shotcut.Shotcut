@@ -198,6 +198,26 @@ modules:
         # branch: stable
         commit: 31e19f92f00c7003fa115047ce50978bc98c3a0d
 
+  - name: x265-10bit
+    buildsystem: cmake-ninja
+    builddir: true
+    subdir: source
+    no-make-install: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_CLI=OFF
+      - -DENABLE_SHARED=OFF
+      - -DEXPORT_C_API=OFF
+      - -DHIGH_BIT_DEPTH=ON
+    # Do not install this build. Its headers would sit on CPLUS_INCLUDE_PATH
+    # for the shared 8-bit compile. Publish only the static archive.
+    build-commands:
+      - install -D libx265.a /app/lib/libx265_main10.a
+    sources:
+      - type: git
+        url: https://bitbucket.org/multicoreware/x265_git.git
+        commit: 9e551a994f970a24f0e49bcebe3d43ef08448b01
+
   - name: x265
     buildsystem: cmake-ninja
     builddir: true
@@ -205,6 +225,9 @@ modules:
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DENABLE_CLI=OFF
+      - -DENABLE_SHARED=ON
+      - -DEXTRA_LIB=/app/lib/libx265_main10.a
+      - -DLINKED_10BIT=ON
     sources:
       - type: git
         url: https://bitbucket.org/multicoreware/x265_git.git
