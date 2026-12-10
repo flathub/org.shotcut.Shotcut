@@ -306,7 +306,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/ddennedy/libspatialaudio.git
-        # branch: patch-1
+        # branch: shotcut
         commit: 83013ef86805e94e2c5391f5b2bb1530288df7f7
 
   - name: potrace
