@@ -170,8 +170,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/dyne/frei0r.git
-        commit: d63e2e3537ec9119d1376c3d8f021bc2bfe35470
-        tag: v3.6.0
+        commit: ae2957025c235481fe251ed7e4c1414d180bbfa0
+        tag: v3.9.1
 
   - name: ladspa-sdk
     no-autogen: true
@@ -284,6 +284,21 @@ modules:
         commit: b33dcc56cc64fcb3b3569094af8ab1d0d81ab4c1
         tag: v3.1.2
 
+  - name: libplacebo
+    buildsystem: meson
+    config-opts:
+      - -Ddefault_library=shared
+      - -Dvulkan=enabled
+      - -Dvk-proc-addr=enabled
+      - -Dopengl=disabled
+      - -Dd3d11=disabled
+      - -Ddemos=false
+    sources:
+      - type: git
+        url: https://code.videolan.org/videolan/libplacebo.git
+        commit: 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+        tag: v7.387.0
+
   - name: ffmpeg
     config-opts:
       - --enable-rpath
@@ -296,6 +311,7 @@ modules:
       - --enable-libfontconfig
       - --enable-libfreetype
       - --enable-libopus
+      - --enable-libplacebo
       - --enable-libpulse
       - --enable-librsvg
       - --enable-libvpx
@@ -314,13 +330,14 @@ modules:
       - --disable-decoder=libaom_av1
       - --enable-nvenc
       - --enable-vaapi
+      - --enable-vulkan
     cleanup:
       - /share/ffmpeg/examples
     sources:
       - type: git
         url: https://github.com/FFmpeg/FFmpeg.git
-        # branch: release/9.0
-        commit: 7adfbe40dcde598f93a6963d2f7b22cd75202ccc
+        # branch: release/9.1
+        commit: 7b146437302f8fa39c94e26a088cc1b9ca0483fc
 
   - name: libspatialaudio
     buildsystem: cmake-ninja
@@ -421,7 +438,7 @@ modules:
       - -DMOD_GLAXNIMATE_QT6=ON
       - -DMOD_OPENCV=ON
       - -DMOD_OPENFX=OFF
-      - -DMOD_PLACEBO=OFF
+      - -DMOD_PLACEBO=ON
       - -DMOD_SPATIALAUDIO=ON
       - -DUSE_LV2=OFF
       - -DUSE_VST2=OFF
@@ -430,7 +447,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/mltframework/mlt.git
-        commit: 2a51ed9cca0b7edca5f1c34749bad67b76b0051a
+        commit: fe29935870b9fb55edded4a4bdc972a9e73ac179
 
   - name: shotcut
     buildsystem: cmake-ninja
@@ -439,15 +456,15 @@ modules:
       - -DBUILD_MINIMAL_MEDIA_BACKEND=ON
       - -DEXTERNAL_LAUNCHERS=OFF
       - -DCMAKE_BUILD_TYPE=Release
-      - -DSHOTCUT_VERSION=26.11.15
+      - -DSHOTCUT_VERSION=26.12.21
     post-install:
       - install -d /app/extensions/Plugins
       - install -vD MinimalMediaBackend/libminimalmediaplugin.so /app/lib/qt6/multimedia/libminimalmediaplugin.so
     sources:
       - type: git
         url: https://github.com/mltframework/shotcut.git
-        commit: a95318e778bb1552118c0e7087012b24cae7bddc
-        tag: v26.11.15
+        commit: 848b31e8001b3cec9f2bd22c2c29e86079243ee8
+        # tag: v26.12.21
 
   - name: gopro2gpx
     buildsystem: cmake-ninja
