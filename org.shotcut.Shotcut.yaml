@@ -81,6 +81,58 @@ modules:
         url: https://github.com/ggerganov/whisper.cpp/archive/refs/tags/v1.8.3.tar.gz
         sha256: 870ba21409cdf66697dc4db15ebdb13bc67037d76c7cc63756c81471d8f1731a
 
+  # SPIRV-Headers is needed by llama.cpp's Vulkan backend (not in the KDE SDK).
+  - name: spirv-headers
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DSPIRV_HEADERS_ENABLE_TESTS=OFF
+    cleanup:
+      - '*'
+    sources:
+      - type: git
+        url: https://github.com/KhronosGroup/SPIRV-Headers.git
+        commit: fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+        tag: vulkan-sdk-1.4.370.0
+
+  # llama.cpp - only the llama-server executable, used by Coproducer for local models.
+  # Static so its ggml does not overwrite the different ggml shared libs installed by whisper.cpp.
+  - name: llama.cpp
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
+      - -DBUILD_SHARED_LIBS=OFF
+      - -DGGML_NATIVE=OFF
+      - -DLLAMA_BUILD_COMMON=ON
+      - -DLLAMA_BUILD_TOOLS=ON
+      - -DLLAMA_BUILD_SERVER=ON
+      - -DLLAMA_BUILD_TESTS=OFF
+      - -DLLAMA_BUILD_EXAMPLES=OFF
+      - -DLLAMA_BUILD_APP=OFF
+      - -DLLAMA_BUILD_UI=OFF
+      - -DLLAMA_USE_PREBUILT_UI=OFF
+      - -DLLAMA_OPENSSL=OFF
+      - -DGGML_VULKAN=ON
+      - -DGGML_OPENMP=ON
+    build-options:
+      # llama.cpp finds SPIRV-Headers but does not add its include dir
+      env:
+        CPATH: /app/include
+    # Only build and install llama-server, as scripts/build-shotcut.sh does
+    build-commands:
+      - ninja llama-server
+    no-make-install: true
+    post-install:
+      - install -Dm755 bin/llama-server -t /app/bin
+    sources:
+      - type: git
+        url: https://github.com/ggml-org/llama.cpp.git
+        commit: 680a036285273a3ff56032ec5d7f3352609eba4f
+        tag: b11240
+
   - name: eigen
     buildsystem: cmake-ninja
     builddir: true
@@ -457,6 +509,7 @@ modules:
       - -DEXTERNAL_LAUNCHERS=OFF
       - -DCMAKE_BUILD_TYPE=Release
       - -DSHOTCUT_VERSION=26.12.21
+      - -DSHOTCUT_ENABLE_LLAMA_SERVER=ON
     post-install:
       - install -d /app/extensions/Plugins
       - install -vD MinimalMediaBackend/libminimalmediaplugin.so /app/lib/qt6/multimedia/libminimalmediaplugin.so
