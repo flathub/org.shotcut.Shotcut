@@ -389,7 +389,7 @@ modules:
       - type: git
         url: https://github.com/FFmpeg/FFmpeg.git
         # branch: release/9.1
-        commit: 7b146437302f8fa39c94e26a088cc1b9ca0483fc
+        commit: 97bfcd7fe358ea076d7a52b2dcd623df140bcfb6
 
   - name: libspatialaudio
     buildsystem: cmake-ninja
@@ -499,7 +499,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/mltframework/mlt.git
-        commit: fe29935870b9fb55edded4a4bdc972a9e73ac179
+        commit: 5d5d6dbae2cc54c3486425669a423594e2848d0d
 
   - name: shotcut
     buildsystem: cmake-ninja
@@ -516,8 +516,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/mltframework/shotcut.git
-        commit: 848b31e8001b3cec9f2bd22c2c29e86079243ee8
-        # tag: v26.12.21
+        commit: 049a1da72e6d52ac886989d392c6f82fefc6a0d5
+        tag: v26.12.26
 
   - name: gopro2gpx
     buildsystem: cmake-ninja
